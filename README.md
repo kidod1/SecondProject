@@ -16,19 +16,19 @@
 
 ## 1. 프로젝트 개요 및 담당 영역
 
-- **개발 기간 / 규모**: 2024.06 ~ 2024.12 (11명 팀 프로젝트)
-- **사용 기술**: Unity 2022.3 (URP 2D), C#, Spine, Wwise, Shader Graph, Cinemachine
-- **담당 역할**: 클라이언트 메인 프로그래머 (인게임 C# 전체), TA (이펙트 셰이더 제작 및 VFX 조립), Wwise 사운드 연동
+- **개발 기간 / 규모**: 2024.06 ~ 2024.12 (11명 팀 / 프로그래머 1명 단독)
+- **사용 기술**: Unity 2022.3 (URP 2D), C#, Spine, Shader Graph, Particle System, Cinemachine
+- **담당 역할**: 클라이언트 메인 프로그래머 (클라이언트 개발 전체), TA (게임 내 이펙트 VFX 전체 및 Shader Graph 셰이더 2종)
 
 | 직접 구현한 영역 | 팀원 작업물 (연동 범위) |
 | --- | --- |
-| - 인게임 C# 코드 전체 (능력 26종, 시너지 7종, 몬스터, 보스, 웨이브)<br>- 13개 빌드 씬 전환, 파일 저장/불러오기, 컷신, 조건부 튜토리얼<br>- Shader Graph 범용/외곽선 이펙트 셰이더 2종 제작 및 VFX 프리팹 조립<br>- Wwise 게임 상태(RTPC) 사운드 연동 | - 시스템 기획 및 밸런스 수치 설계<br>- 캐릭터 원화 및 Spine 리깅과 애니메이션<br>- 이펙트용 원화 스프라이트 제작<br>- 배경음과 효과음 오디오 리소스 제작 |
+| - 클라이언트 개발 전체 (능력 26종, 시너지 7종, 몬스터, 보스, 웨이브)<br>- 통합 씬 전환, 파일 저장/불러오기, Spine 표정 컷신, 조건부 튜토리얼<br>- Shader Graph 범용/외곽선 이펙트 셰이더 2종 제작 및 게임 내 VFX 전체 조립 | - 시스템 기획 및 밸런스 수치 설계<br>- 캐릭터 원화 및 Spine 리깅과 애니메이션<br>- 이펙트용 원화 스프라이트 제작<br>- 배경음과 효과음 오디오 리소스 제작 |
 
 ---
 
 ## 2. 대표 코드 바로가기
 
-포트폴리오 본문에 수록된 핵심 구조와 트러블슈팅을 확인할 수 있는 대표 파일 11개입니다.
+포트폴리오 본문에 수록된 핵심 구조와 트러블슈팅을 확인할 수 있는 대표 파일 목록입니다.
 
 | 영역 | 파일 | 역할 |
 | --- | --- | --- |
@@ -39,10 +39,10 @@
 | 몬스터 공통 FSM | [`Monster.cs`](Assets/3-Scripts/Monster/Monster.cs) | 4단계 상태 머신과 넉백, 기절, 피격 점멸, 플로팅 데미지 공통 처리 |
 | Spine 모션 동기화 | [`Imp.cs`](Assets/3-Scripts/Monster/common%20use/Imp.cs), [`BoomImp.cs`](Assets/3-Scripts/Monster/Lust/BoomImp.cs) | Spine 트랙 완료 대기 커스텀 코루틴과 자폭 예비 동작 취소 처리 |
 | 가중치 패턴 보스 | [`MidBoss.cs`](Assets/3-Scripts/Map/Boss/MidBoss.cs), [`LustBoss.cs`](Assets/3-Scripts/Map/LustBoss/LustBoss.cs) | 데이터 가중치 기반 패턴 추첨 및 예고 시점 좌표 고정 장판 |
-| 씬 전환 및 저장 | [`PlayManager.cs`](Assets/3-Scripts/Util/PlayManager.cs), [`PlayerDataManager.cs`](Assets/3-Scripts/Player/PlayerModules/PlayerDataManager.cs) | 13개 빌드 씬 한 곳으로 통합 제어 및 스테이지 간 능력/재화 복원 |
+| 씬 전환 및 저장 | [`PlayManager.cs`](Assets/3-Scripts/Util/PlayManager.cs), [`PlayerDataManager.cs`](Assets/3-Scripts/Player/PlayerModules/PlayerDataManager.cs) | 빌드 씬 전환 한 곳으로 통합 제어 및 스테이지 간 능력/재화 복원 |
 | 투사체 풀링 | [`ObjectPool.cs`](Assets/3-Scripts/Player/PlayerModules/ObjectPool.cs) | 생성 빈도가 가장 높은 플레이어 기본 공격 투사체 풀링 |
 | 이펙트 셰이더(TA) | [`EFT_Defult.shadergraph`](Assets/8-ShaderGreape/EFT_Defult.shadergraph), [`OutLine_EFF.shadergraph`](Assets/8-ShaderGreape/OutLine_EFF.shadergraph) | UV 스크롤/발광 범용 이펙트 셰이더와 외곽선 발광 셰이더 |
-| 컷신 및 사운드 | [`CutsceneManager.cs`](Assets/3-Scripts/Dialogue/CutsceneManager.cs), [`RTPCManager.cs`](Assets/3-Scripts/Sound/RTPCManager.cs) | 인스펙터 배열 기반 Spine 표정 컷신과 Wwise 체력/일시정지 연동 |
+| 대화 컷신 연출 | [`CutsceneManager.cs`](Assets/3-Scripts/Dialogue/CutsceneManager.cs) | 인스펙터 배열 기반 Spine 표정 전환 및 대화 컷신 제어 |
 
 ---
 
